@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ember: #ff7a3d;
+  --color-signal: #86ef6b;
+  --color-hazard: #ffc46b;
+  --color-alert: #ff4d5e;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Sizes are in rem, so the whole console scales up on large displays. */
+html {
+  color-scheme: dark;
+  font-size: clamp(15px, 9.5px + 0.38vw, 20px);
+}
+
+/* Phones: a full 16px, because iOS zooms the page when a smaller field is tapped. */
+@media (max-width: 1023px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  background: #000;
+  color: #d4d4d4;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 300;
+}
+
+button {
+  cursor: pointer;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #ff7a3d;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    background: linear-gradient(160deg, rgb(44 44 44 / 0.82), rgb(20 20 20 / 0.88));
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: 1.5rem;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+  /* Light spilling from the live reading; --glow is set to that reading's colour. */
+  .card-lit {
+    background:
+      radial-gradient(75% 65% at var(--glow-x, 80%) 110%, color-mix(in srgb, var(--glow, #ff7a3d) 34%, transparent), transparent 75%),
+      linear-gradient(160deg, rgb(44 44 44 / 0.82), rgb(20 20 20 / 0.88));
+  }
+  /* Detail panel: a bottom sheet above the tab bar on phones, a corner card on desktop. */
+  .sheet {
+    position: fixed;
+    inset: auto 0.75rem calc(4.75rem + env(safe-area-inset-bottom));
+    max-height: 58svh;
+    background: rgb(23 23 23 / 0.97);
+  }
+  @media (min-width: 1024px) {
+    .sheet {
+      position: absolute;
+      inset: auto 1rem 1.25rem auto;
+      max-height: 72%;
+      background: linear-gradient(160deg, rgb(44 44 44 / 0.82), rgb(20 20 20 / 0.88));
+    }
+  }
+  .hint-bob {
+    animation: hint-bob 1.6s ease-in-out infinite;
+  }
+  @keyframes hint-bob {
+    50% {
+      transform: translateY(-0.5rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hint-bob {
+      animation: none;
+    }
+  }
+  .round-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 999px;
+    background: rgb(32 32 32 / 0.85);
+    color: #e5e5e5;
+    transition: background-color 150ms;
+  }
+  .round-btn:hover {
+    background: rgb(64 64 64 / 0.9);
+  }
+}
+
+/* Globe hover labels are injected by three-render-objects outside React. */
+.globe-tip {
+  background: #fff;
+  border-radius: 0.9rem;
+  color: #525252;
+  font: 400 0.75rem/1.45 var(--font-outfit), sans-serif;
+  max-width: 17rem;
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+}
+.globe-tip b {
+  color: #0a0a0a;
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
