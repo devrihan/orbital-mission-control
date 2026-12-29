@@ -1,6 +1,8 @@
 # Orbital Mission Control
 
-Live: https://orbital-mission-control-three.vercel.app
+**[Open the live site](https://orbital-mission-control-three.vercel.app)**
+
+[![A tour of the site: the live globe, the solar system, Saturn, riding with the ISS, and tonight's sky](docs/preview.webp)](https://orbital-mission-control-three.vercel.app)
 
 Live space dashboard: ISS tracking, satellites, launches, asteroids, space weather, news and Mars rover photos on a 3D globe. Next.js (App Router), TypeScript, Tailwind, react-globe.gl, satellite.js.
 
